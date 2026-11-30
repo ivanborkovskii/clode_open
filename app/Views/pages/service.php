@@ -84,6 +84,7 @@ $blockViews = [
     'service-budget'  => 'budget',
     'service-shots'   => 'shots',
     'license-cards'   => 'cards',
+    'service-chart'   => 'chart',
 ];
 ?>
 <?php foreach ($page['blocks'] ?? [] as $block): ?>

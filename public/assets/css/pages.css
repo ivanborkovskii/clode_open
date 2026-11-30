@@ -1160,6 +1160,85 @@
 .tarif-table__yes { color: var(--accent); font-weight: 700; }
 .tarif-table__no { color: var(--text-muted); opacity: 0.5; }
 
+/* --------------------------------------------------------------------------
+   Диаграмма по месяцам
+
+   Длина полосы считается на сервере из того же числа, что выведено
+   рядом, и проставлена в разметке. Своего скрипта у блока нет.
+   -------------------------------------------------------------------------- */
+
+.chart {
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chart__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-2);
+}
+
+.chart__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.chart__value {
+  flex: none;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.chart__unit {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.chart__track {
+  height: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.chart__fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.chart__note {
+  margin-top: var(--s-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.chart__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.chart__total strong {
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
 /* --- Примечания --- */
 
 .tarif-note {
