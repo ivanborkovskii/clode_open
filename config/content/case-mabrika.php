@@ -220,6 +220,10 @@ return [
                 'href'  => '/uslugi/vnedrenie-crm-dlya-proizvodstva',
                 'label' => 'CRM для производства',
             ],
+            [
+                'href'  => '/uslugi/crm-dlya-podbora-personala',
+                'label' => 'CRM для подбора персонала',
+            ],
         ],
     ],
 
