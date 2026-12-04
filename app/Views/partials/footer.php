@@ -78,6 +78,12 @@ $columns = [
             <nav class="footer__legal-links" aria-label="Правовые документы">
                 <a href="/privacy">Политика конфиденциальности</a>
                 <a href="/soglasie">Согласие на обработку данных</a>
+
+                <?php // Вернуться к выбору про cookies и, если нужно, отозвать
+                      // согласие. Приходит скрытой и показывается скриптом:
+                      // без JavaScript ни баннера, ни счётчика нет, и выбирать
+                      // человеку нечего. ?>
+                <button type="button" hidden data-cookie-open-settings>Настройки cookies</button>
             </nav>
 
             <span>© <?= date('Y') ?></span>

@@ -1343,6 +1343,113 @@ body[data-viewer-open='true'] .to-top {
   visibility: hidden;
 }
 
+/* --------------------------------------------------------------------------
+   Баннер согласия на cookies
+
+   Полоса внизу страницы: содержимое читается над ней и ничем
+   не перекрыто. Приходит скрытой и выезжает скриптом — анимация
+   отключается общим правилом для prefers-reduced-motion.
+   -------------------------------------------------------------------------- */
+
+.cookie {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  /* Выше кнопки «Наверх» (90), но ниже шапки (100) и меню: баннер
+     не должен перекрывать навигацию. */
+  z-index: 95;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 32px rgba(7, 23, 57, 0.08);
+  transform: translateY(100%);
+  transition: transform var(--transition);
+}
+
+.cookie.is-on { transform: none; }
+
+.cookie__in {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--s-4) var(--gutter);
+}
+
+.cookie__text {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.cookie__buttons {
+  display: flex;
+  flex: none;
+  gap: var(--s-3);
+}
+
+/* Кнопки ниже обычных кнопок сайта: в полосе высотой в одну строку
+   стандартные 54 точки смотрелись бы тяжело. */
+.cookie__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--s-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.cookie__btn--accept {
+  background: var(--accent);
+  color: #fff;
+}
+
+.cookie__btn--accept:hover { background: var(--accent-hover); }
+
+.cookie__btn--deny {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.cookie__btn--deny:hover { border-color: var(--ink-900); }
+
+.cookie__btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Пока баннер виден, кнопка «Наверх» прячется: они стоят в одном углу
+   и накладывались бы друг на друга. Баннер живёт до первого нажатия,
+   так что потеря небольшая. */
+body[data-cookie-open='true'] .to-top {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 767px) {
+  .cookie__in {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-4);
+  }
+
+  .cookie__buttons { width: 100%; }
+
+  .cookie__btn { flex: 1; }
+}
+
 @media (max-width: 767px) {
   /* На телефоне остаётся только стрелка: подпись съедала бы половину
      нижнего края экрана. Название кнопки для чтения с экрана берётся
@@ -1427,6 +1534,22 @@ body[data-viewer-open='true'] .to-top {
 
 .footer__legal-links a { text-decoration: underline; text-underline-offset: 2px; }
 .footer__legal-links a:hover { color: #fff; }
+
+/* Кнопка настроек cookies стоит в одном ряду с правовыми ссылками
+   и должна выглядеть так же: это кнопка только потому, что она
+   не ведёт на другую страницу. */
+.footer__legal-links button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.footer__legal-links button:hover { color: #fff; }
 
 @media (max-width: 1023px) {
   .footer__top { grid-template-columns: 1fr 1fr; }

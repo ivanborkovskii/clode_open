@@ -1322,3 +1322,157 @@
     }
   });
 })();
+
+/* Согласие на cookies и загрузка счётчиков.
+
+   Пока посетитель не нажал «Принять», код счётчика лежит в <template>
+   в конце страницы: браузер его разбирает, но не выполняет и ничего
+   по нему не загружает. Ни одного обращения к серверам статистики
+   до согласия не происходит.
+
+   Отказ и закрытая вкладка без ответа дают один и тот же результат —
+   счётчик не загружается. Разница только в том, что после отказа
+   баннер больше не показывается.
+
+   Решение хранится в localStorage. Это служебная запись самого сайта,
+   к аналитике она отношения не имеет и согласия не требует. Если
+   хранилище недоступно (приватный режим, запрет на сайт), баннер
+   просто появится снова при следующем заходе: молчание трактуется
+   как отказ, и ничего лишнего не загрузится. */
+(function () {
+  'use strict';
+
+  var KEY = 'cookie-consent';
+
+  var banner = document.querySelector('[data-cookie]');
+  var slot   = document.querySelector('[data-counters]');
+
+  if (!banner) {
+    return;
+  }
+
+  function remembered() {
+    try {
+      return localStorage.getItem(KEY);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function remember(value) {
+    try {
+      localStorage.setItem(KEY, value);
+    } catch (error) {
+      // Хранилище недоступно — спросим в следующий раз.
+    }
+  }
+
+  /* Переносит код счётчиков из <template> в документ.
+
+     Скрипты, попавшие на страницу клонированием, браузер не выполняет:
+     их приходится пересоздавать поэлементно. Поэтому код счётчика
+     вставляется в counters.php как есть, без обёрток — вложенный
+     в <div> скрипт сюда не попадёт. */
+  function startCounters() {
+    if (!slot || slot.dataset.started) {
+      return;
+    }
+
+    slot.dataset.started = '1';
+
+    var nodes = Array.prototype.slice.call(slot.content.cloneNode(true).childNodes);
+
+    nodes.forEach(function (node) {
+      if (node.nodeName !== 'SCRIPT') {
+        document.body.appendChild(node);
+        return;
+      }
+
+      var copy = document.createElement('script');
+
+      Array.prototype.forEach.call(node.attributes, function (attribute) {
+        copy.setAttribute(attribute.name, attribute.value);
+      });
+
+      copy.text = node.text;
+      document.body.appendChild(copy);
+    });
+  }
+
+  /* Удаляет cookie счётчика. Нужно при отказе: человек мог согласиться
+     раньше, а теперь передумал — оставлять его метки нечестно.
+     Собранное ранее на стороне самого сервиса статистики этим,
+     разумеется, не удаляется. */
+  function dropCounterCookies() {
+    document.cookie.split(';').forEach(function (pair) {
+      var name = pair.split('=')[0].trim();
+
+      if (name.indexOf('_ym') !== 0) {
+        return;
+      }
+
+      document.cookie = name + '=; Max-Age=0; path=/';
+      document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname;
+    });
+  }
+
+  function show() {
+    banner.hidden = false;
+    document.body.setAttribute('data-cookie-open', 'true');
+
+    // Два кадра: иначе браузер применит конечное состояние сразу
+    // и полоса появится без движения.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        banner.classList.add('is-on');
+      });
+    });
+  }
+
+  function hide() {
+    banner.classList.remove('is-on');
+    document.body.removeAttribute('data-cookie-open');
+
+    setTimeout(function () {
+      banner.hidden = true;
+    }, 250);
+  }
+
+  var decision = remembered();
+
+  if (decision === 'yes') {
+    startCounters();
+  } else if (decision !== 'no') {
+    show();
+  }
+
+  var accept = banner.querySelector('[data-cookie-accept]');
+  var deny   = banner.querySelector('[data-cookie-deny]');
+
+  if (accept) {
+    accept.addEventListener('click', function () {
+      remember('yes');
+      hide();
+      startCounters();
+    });
+  }
+
+  if (deny) {
+    deny.addEventListener('click', function () {
+      remember('no');
+      dropCounterCookies();
+      hide();
+    });
+  }
+
+  /* Ссылка в подвале: вернуться к выбору и, если нужно, отозвать
+     согласие. Без скрипта она бесполезна, поэтому и показывается
+     скриптом. */
+  document.querySelectorAll('[data-cookie-open-settings]').forEach(function (link) {
+    link.hidden = false;
+
+    link.addEventListener('click', function () {
+      show();
+    });
+  });
+})();
