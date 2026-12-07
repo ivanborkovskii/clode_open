@@ -484,6 +484,10 @@ return [
                 'label' => 'Внедрение CRM для юридической компании',
             ],
             [
+                'href'  => '/uslugi/crm-dlya-tenderov',
+                'label' => 'CRM для тендеров и тендерного отдела',
+            ],
+            [
                 'href'  => '/uslugi/vnedrenie-crm-po-otraslyam',
                 'label' => 'Внедрение CRM по отраслям',
             ],
