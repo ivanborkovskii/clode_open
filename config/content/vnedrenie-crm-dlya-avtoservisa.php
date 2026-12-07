@@ -426,6 +426,10 @@ return [
             . 'отдельная задача со своей оценкой.',
         'links' => [
             [
+                'href'  => '/uslugi/vnedrenie-crm-dlya-avtosalona',
+                'label' => 'CRM для автосалона',
+            ],
+            [
                 'href'  => '/uslugi/integraciya-bitrix24-moysklad',
                 'label' => 'Интеграция Битрикс24 и МойСклад',
             ],
