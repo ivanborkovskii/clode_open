@@ -238,6 +238,14 @@ final class TariffController extends Controller
                                 '@type'       => 'Product',
                                 'name'        => 'Битрикс24 ' . $card['name'],
                                 'description' => $card['official'],
+                                // Картинка обязательна: без неё Google
+                                // считает товар описанным неполно
+                                // и не показывает по нему цену в выдаче.
+                                // Снимок тот же, что у облачных тарифов, —
+                                // отдельной картинки у редакции нет,
+                                // а рисовать её означало бы показать
+                                // не то, что продаётся.
+                                'image'       => $this->url('/assets/img/hero/b24-sdelki.webp'),
                                 'brand'       => ['@type' => 'Brand', 'name' => 'Битрикс24'],
                                 'offers' => [
                                     '@type'         => 'Offer',
